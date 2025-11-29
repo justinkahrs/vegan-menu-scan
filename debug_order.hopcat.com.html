@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><script async="" src="//cdn.raygun.io/raygun4js/3.1.0/raygun.min.js"></script><script type="text/javascript">
+    var Olo = {
+        channelSlug: "hopcat",
+        clientTrackerGuid: "539c81af-7b75-45ac-b44d-de28724c45b6"
+    };
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="next-head-count" content="2"><meta name="version" content="0.0.1085"><script type="text/javascript">
+          !function(a,b,c,d,e,f,g,h){a.RaygunObject=e,a[e]=a[e]||function(){
+          (a[e].o=a[e].o||[]).push(arguments)},f=b.createElement(c),g=b.getElementsByTagName(c)[0],
+          f.async=1,f.src=d,g.parentNode.insertBefore(f,g),h=a.onerror,a.onerror=function(b,c,d,f,g){
+          h&&h(b,c,d,f,g),g||(g=new Error(b)),a[e].q=a[e].q||[],a[e].q.push({
+          e:g})}}(window,document,"script","//cdn.raygun.io/raygun4js/3.1.0/raygun.min.js","rg4js");
+
+          rg4js('apiKey', "57ZYavvIYsno7jQ/7lACDg==");
+          rg4js('enableCrashReporting', true);
+          rg4js('enableRealUserMonitoring', true);
+          rg4js('options', {
+            // "GSA" means we're in a web view within the Google Search App.
+            // It has terrible performance and skews our RUM numbers.
+            disablePulse: navigator.userAgent.includes('GSA/'),
+            ignore3rdPartyErrors: true,
+          });
+          rg4js('onBeforeSend', function (payload) {
+            const IGNORE_PATTERNS = [/__firefox__/];
+
+            const { error } = payload.details;
+            if (typeof error?.message === 'string' && IGNORE_PATTERNS.some(pattern => pattern.test(error.message))) {
+              return false;
+            }
+
+            return payload;
+          });
+          rg4js('onBeforeSendRUM', function (payload) {
+            payload.eventData.forEach(e => {
+              if (Array.isArray(e.data)) {
+                e.data.forEach(d => {
+                  // RUM grouping docs: https://raygun.com/docs/pulse/path-segment-rules
+                  // According to the docs, the following rules should have been OK:
+                  //     /menu/*
+                  //     */menu/*
+                  //     https://*/menu/*
+                  // But I tried all of them, and they didn't work.
+                  // In the end, I had to resort to this manual approach.
+                  if (d.url.includes('/menu')) {
+                    d.url = d.url.replace(/\/menu\/[^/]+/g, '/menu/*');
+                  }
+                  // We can't use the grouping rules here because
+                  // we specifically want to keep vendors/regions and vendors/search separate,
+                  // but we want to group vendors/{vendor-slug}
+                  if (
+                    d.url.includes('/api/vendors') &&
+                    !d.url.endsWith('/api/vendors/regions') &&
+                    !d.url.endsWith('/api/vendors/search')
+                  ) {
+                    d.url = d.url.replace(/\/api\/vendors\/[^/]+/g, '/api/vendors/*');
+                  }
+
+                  if (d.url.includes('/api/bootstrapData/')) {
+                    d.url = d.url.replace(/\/api\/bootstrapData\/[^/]+/g, '/api/bootstrapData/*');
+                  }
+                });
+              }
+            });
+            return payload;
+          });
+          rg4js('withTags', window.Olo?.channelSlug ? [window.Olo.channelSlug, 'blackbird'] : ['blackbird']);
+          if (window.Olo?.clientTrackerGuid) {
+            rg4js('setUser', {
+              identifier: window.Olo.clientTrackerGuid
+            });
+          }
+          rg4js('setVersion', "0.0.1085");
+          rg4js('saveIfOffline', true);
+          rg4js('whitelistCrossOriginDomains', [
+            'serve-next',
+          ]);
+          rg4js('groupingKey', (payload) => {
+            if (payload.Details.Error.Message.includes('API Error:')) {
+              return payload.Details.Error.Message;
+            }
+          });
+          </script><link rel="preload" href="https://serve-next.olo.com/_next/static/css/5611559a2093c03d.css" as="style"><link rel="stylesheet" href="https://serve-next.olo.com/_next/static/css/5611559a2093c03d.css" data-n-g=""><link rel="preload" href="https://serve-next.olo.com/_next/static/css/bd27dba3a94a9b6d.css" as="style"><link rel="stylesheet" href="https://serve-next.olo.com/_next/static/css/bd27dba3a94a9b6d.css" data-n-p=""><noscript data-n-css=""></noscript><script defer="" nomodule="" src="https://serve-next.olo.com/_next/static/chunks/polyfills-42372ed130431b0a.js"></script><script src="https://serve-next.olo.com/_next/static/chunks/webpack-7bf822c58487efa2.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/chunks/framework-e50727edcc3f8dd1.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/chunks/main-89bbfba4d022b42c.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/chunks/pages/_app-2094380064b04e62.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/chunks/393-7de9beab017e0bb3.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/chunks/426-018bf2a6eeb93243.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/chunks/202-7c823839fc7ddbfb.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/chunks/292-468b13113ec965b1.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/chunks/pages/menu/%5B...params%5D-6d2d841327d91eca.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/uso4rzzKhbk2vzIdiOvEe/_buildManifest.js" defer=""></script><script src="https://serve-next.olo.com/_next/static/uso4rzzKhbk2vzIdiOvEe/_ssgManifest.js" defer=""></script><title>Stella's Lounge - Order Online</title><link rel="shortcut icon" type="image/x-icon" href="https://static.olocdn.net/img/hopcat/favicon.ico?1764089419"><link rel="apple-touch-icon" href="https://static.olocdn.net/img/hopcat/apple-touch-icon.png?1764089419"><meta name="description" content="Order Online at Stella's Lounge, Grand Rapids. Pay Ahead. Skip the Line®."><meta property="og:title" content="Stella's Lounge - Order Online"><meta property="og:type" content="restaurant"><meta property="og:image" content="https://static.olocdn.net/img/hopcat/logo.png?1764089419"><meta property="og:url" content="https://order.hopcat.com/menu/stellas-lounge"><meta property="og:description" content="Order Online at Stella's Lounge, Grand Rapids. Pay Ahead. Skip the Line®."><meta property="og:locale:alternate" content="en_US"><meta property="og:site_name" content="BarFly"></head><body><div id="__next"><div><header class="header-layout_root__8qNGv"><div><div class="shimmer_root__H6B5q loading-header_iconButton__aXgt7"></div></div><div class="header-layout_middle__k4GIh"><div class="shimmer_root__H6B5q loading-header_logo__H3Fko"></div></div><div class="header-layout_right__6h9sB"><div class="shimmer_root__H6B5q loading-header_iconButton__aXgt7"></div><div class="shimmer_root__H6B5q loading-header_iconButton__aXgt7"></div></div></header><span data-testid="presentation"><span class="presentation_alt__5Tgcb">Loading</span></span></div></div><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{}},"page":"/menu/[...params]","query":{},"buildId":"uso4rzzKhbk2vzIdiOvEe","assetPrefix":"https://serve-next.olo.com","nextExport":true,"autoExport":true,"isFallback":false,"scriptLoader":[]}</script><script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a5f35a1bbbce80e',t:'MTc2NDM4ODk0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;"></iframe><next-route-announcer><p aria-live="assertive" id="__next-route-announcer__" role="alert" style="border: 0px; clip: rect(0px, 0px, 0px, 0px); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; top: 0px; width: 1px; white-space: nowrap; overflow-wrap: normal;">Stella's Lounge - Order Online</p></next-route-announcer><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" data-nscript="afterInteractive"></script></body></html>

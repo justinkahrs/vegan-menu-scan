@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+playwright
+beautifulsoup4
+pypdf
+pytesseract
+openai
+pydantic
+jinja2
+python-multipart
+requests
+pytest
+httpx
+pdf2image
+python-dotenv
